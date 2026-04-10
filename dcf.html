@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferrovial SE – DCF Valuation Model — Santiago García Baeza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --gold: #C9A84C;
+    --gold-light: #E2C06A;
+    --white: #FFFFFF;
+    --off-white: #F7F8FA;
+    --gray: #8A94A0;
+    --light-border: rgba(11,31,58,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--off-white);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 40px;
+    background: rgba(11,31,58,0.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .btn-secondary {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: 12px 18px;
+    border: 1px solid rgba(255,255,255,0.18);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .page-shell {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+
+  .page-hero {
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 700px;
+    line-height: 1.8;
+  }
+
+  .analysis-intro {
+    margin-bottom: 48px;
+  }
+
+  .analysis-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 16px;
+    margin-top: 32px;
+  }
+
+  .analysis-intro p {
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .analysis-intro ul {
+    margin-left: 20px;
+    line-height: 1.6;
+  }
+
+  .analysis-intro li {
+    margin-bottom: 8px;
+  }
+
+  .scenario-section {
+    margin-top: 40px;
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(11,31,58,0.08);
+    border-radius: 14px;
+  }
+
+  .scenario-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+
+  .scenario-section p {
+    margin-bottom: 18px;
+    line-height: 1.8;
+  }
+
+  .scenario-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+
+  .scenario-table th,
+  .scenario-table td {
+    padding: 14px 16px;
+    border: 1px solid var(--light-border);
+    text-align: left;
+  }
+
+  .scenario-table th {
+    background: var(--off-white);
+    font-weight: 600;
+  }
+
+  .scenario-image {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto 28px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .scenario-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .screenshot-card {
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(11,31,58,0.08);
+  }
+
+  .screenshot-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+
+  .screenshot-frame {
+    display: block;
+    width: 100%;
+    background: #f4f6f9;
+    border: 1px solid var(--light-border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .screenshot-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .notes {
+    margin-top: 48px;
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 28px;
+  }
+
+  .notes p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--gray);
+  }
+
+  .projection-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  .projection-table thead {
+    background: var(--off-white);
+  }
+
+  .projection-table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 500;
+    border-bottom: 2px solid var(--light-border);
+    color: var(--navy);
+  }
+
+  .projection-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--light-border);
+    color: var(--gray);
+  }
+
+  .projection-table tbody tr:hover {
+    background: var(--off-white);
+  }
+
+  .disclaimer {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--navy);
+    margin-top: 20px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .format-section {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    margin-top: 32px;
+    align-items: start;
+  }
+
+  .format-card {
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(11,31,58,0.08);
+  }
+
+  .format-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .format-frame {
+    display: block;
+    width: 100%;
+    background: #f4f6f9;
+    border: 1px solid var(--light-border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .format-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .format-small {
+    margin-top: 32px;
+  }
+
+  .format-small h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 18px;
+  }
+
+  .format-small-card {
+    max-width: 420px;
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 18px;
+    box-shadow: 0 20px 60px rgba(11,31,58,0.08);
+    border-radius: 8px;
+  }
+
+  .format-small-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 960px) {
+    .format-section { grid-template-columns: 1fr; }
+  }
+
+  .pdf-embed {
+    margin-top: 48px;
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(11,31,58,0.08);
+  }
+
+  .pdf-embed h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+
+  .pdf-embed embed {
+    width: 100%;
+    height: 600px;
+    border: 1px solid var(--light-border);
+    border-radius: 14px;
+  }
+
+  .contact-note {
+    margin-top: 48px;
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(11,31,58,0.08);
+  }
+
+  .contact-note h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+
+  .contact-note p {
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--light-border);
+    color: var(--gray);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .disclaimer-section {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 14px 24px;
+    background: var(--off-white);
+    border-bottom: 1px solid var(--light-border);
+    font-size: 13px;
+    color: var(--gray);
+    text-align: center;
+  }
+
+  @media (max-width: 960px) {
+    .screenshot-grid { grid-template-columns: 1fr 1fr; }
+    .format-section { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    nav { flex-direction: column; gap: 16px; }
+    .page-shell { padding: 40px 20px 60px; }
+    .screenshot-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Santiago García Baeza</a>
+  <a href="index.html" class="btn-secondary">Back to Portfolio</a>
+</nav>
+
+<section class="disclaimer-section">
+  <p>The analysis and values presented on this site are for educational and demonstration purposes only. They do not constitute financial advice or a recommendation to buy or sell securities. Any investment decision based on this information is the sole responsibility of the user.</p>
+</section>
+
+<main class="page-shell">
+  <section class="page-hero">
+    <div class="section-label">Valuation Model</div>
+    <h1 class="section-heading">Ferrovial SE – DCF Valuation Model</h1>
+  </section>
+
+  <section class="analysis-intro">
+    <h2>About This Analysis</h2>
+    <p>This Discounted Cash Flow (DCF) model provides a comprehensive intrinsic valuation of Ferrovial SE, one of Europe's leading infrastructure companies with operations spanning toll roads, airports, and construction across multiple continents.</p>
+    <h2>What You Will Find</h2>
+    <p>In this model, I walk through the complete DCF valuation process:</p>
+    <ul>
+      <li>Revenue Projections – A comparison between historical growth rates (CAGR) and analyst consensus forecasts, with a clear rationale for selecting forward-looking estimates backed by 20 analysts.</li>
+      <li>Income Statement Forecast – Line-by-line projections from FY2026 to FY2030.</li>
+      <li>Free Cash Flow Calculation – Converting operating profit (EBIT) into unlevered Free Cash Flow to Firm (FCFF) through tax adjustments, D&A, CapEx, and working capital changes.</li>
+      <li>Enterprise Value Bridge – A detailed breakdown showing how we move from Enterprise Value to Equity Value, accounting for debt, cash, non-controlling interests, and investments in associates.</li>
+      <li>Sensitivity Analysis – Impact analysis on the implied share price based on variations in WACC (6.58% – 7.58%) and Terminal Growth Rate (2.25% – 3.50%).</li>
+    </ul>
+  </section>
+
+  <section class="scenario-section">
+    <h2>Scenario Analysis</h2>
+    <p>The model evaluates three distinct scenarios to capture a range of possible outcomes:</p>
+    <table class="scenario-table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Revenue Assumption</th>
+          <th>Operating Expenses</th>
+          <th>Impairments/Gains</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Base Case</td>
+          <td>Analyst consensus (average estimates)</td>
+          <td>Historical % of Revenue</td>
+          <td>€0 per year</td>
+        </tr>
+        <tr>
+          <td>Best Case</td>
+          <td>Analyst consensus (maximum estimates)</td>
+          <td>-2.0% vs. Base Case</td>
+          <td>+€50M per year</td>
+        </tr>
+        <tr>
+          <td>Worst Case</td>
+          <td>Analyst consensus (minimum estimates)</td>
+          <td>+2.0% vs. Base Case</td>
+          <td>-€50M per year</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="scenario-image">
+      <img src="scenario.png" alt="Scenario analysis screenshot">
+    </div>
+    <p>A note on Impairments/Gains on Disposals: This line item is inherently difficult to forecast, as it depends on unpredictable events such as asset sales, write-downs, or one-time gains. For this reason, the Base Case assumes €0 for the DCF calculation, representing a normalized operating environment. The Best and Worst Cases then stress-test this assumption with +€50M gains or -€50M impairments per year, respectively.</p>
+  </section>
+
+  <section class="screenshot-grid">
+    <div class="screenshot-card">
+      <h2>Income Statement Forecast</h2>
+      <div class="screenshot-frame">
+        <img src="Income Statement.png" alt="Income Statement model">
+      </div>
+      <p class="disclaimer">This model that I designed was created for simplicity and illustrative purposes. Several assumptions have been made that, with additional information, could be refined through more detailed schedules, as in the three-statement forecast model (for example, to better estimate D&A using an asset depreciation table, or a debt schedule to more accurately estimate financial costs/income), including a projected balance sheet.</p>
+      <table class="projection-table">
+        <thead>
+          <tr>
+            <th>Line Item</th>
+            <th>Projection Method</th>
+            <th>Source/Driver</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Revenue</td>
+            <td>Analyst consensus forecasts (average of 20 analysts)</td>
+            <td>Interactive Brokers research data</td>
+          </tr>
+          <tr>
+            <td>Materials consumed</td>
+            <td>As % of Revenue</td>
+            <td>3-year historical average (~13%)</td>
+          </tr>
+          <tr>
+            <td>Other operating expenses</td>
+            <td>As % of Revenue</td>
+            <td>3-year historical average (~53-54%)</td>
+          </tr>
+          <tr>
+            <td>Personnel expenses</td>
+            <td>As % of Revenue</td>
+            <td>3-year historical average (~18-19%)</td>
+          </tr>
+          <tr>
+            <td>Depreciation & Amortization</td>
+            <td>As % of Revenue</td>
+            <td>3-year historical average (FY2023-FY2025)</td>
+          </tr>
+          <tr>
+            <td>Impairment/Gains on disposals</td>
+            <td>Scenario-driven assumption</td>
+            <td>Base Case = €0; Best/Worst Case = ±€50M/year</td>
+          </tr>
+          <tr>
+            <td>Net financial expense (Infra)</td>
+            <td>As % of Revenue</td>
+            <td>Historical average ratio applied</td>
+          </tr>
+          <tr>
+            <td>Net financial expense (Ex-Infra)</td>
+            <td>As % of Revenue</td>
+            <td>Historical average ratio applied</td>
+          </tr>
+          <tr>
+            <td>Share of profits of associates</td>
+            <td>Historical trend extrapolation</td>
+            <td>Based on recent performance (~€237-244M)</td>
+          </tr>
+          <tr>
+            <td>Income tax expense</td>
+            <td>Effective tax rate applied to EBT</td>
+            <td>~5.3% effective rate (historical average)</td>
+          </tr>
+          <tr>
+            <td>Discontinued operations</td>
+            <td>Held constant</td>
+            <td>~€17M (minimal, based on FY2025)</td>
+          </tr>
+          <tr>
+            <td>Non-controlling interests</td>
+            <td>As % of Net Profit</td>
+            <td>3-year historical average (FY2023-FY2025)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="screenshot-card">
+      <h2>WACC Calculation</h2>
+      <div class="screenshot-frame">
+        <img src="WACC.png" alt="WACC Calculation model">
+      </div>
+    </div>
+    <div class="screenshot-card">
+      <h2>DCF Calculation</h2>
+      <div class="screenshot-frame">
+        <img src="DCF.png" alt="DCF Calculation model">
+      </div>
+    </div>
+  </section>
+
+  <section class="format-small">
+    <h2>Modeling Color Formatting</h2>
+    <div class="format-small-card">
+      <img src="format.png" alt="Modeling color formatting">
+    </div>
+  </section>
+
+  <section class="pdf-embed">
+    <h2>Complete Model</h2>
+    <embed src="Modelo final ferrovial LV.pdf" width="100%" height="600px" type="application/pdf">
+  </section>
+
+  <section class="contact-note">
+    <h2><i class="fas fa-file-excel" style="color: #217346; margin-right: 8px; font-size: 20px;"></i> Get the Full Excel Model</h2>
+    <p>If you would like me to send you the complete original Excel file, feel free to email me. You can find my contact details in the Contact section.</p>
+  </section>
+</main>
+<footer>
+  © 2025 Santiago García Baeza — DCF Model
+</footer>
+</body>
+</html>

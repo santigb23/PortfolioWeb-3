@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferrovial SE – Football Valuation Model — Santiago García Baeza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --gold: #c9a84c;
+    --white: #ffffff;
+    --off-white: #f7f8fa;
+    --gray: #8a94a0;
+    --light-border: rgba(11, 31, 58, 0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--off-white);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 40px;
+    background: rgba(11, 31, 58, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .btn-secondary {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .page-shell {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .section-sub-strong {
+    color: var(--navy);
+    font-weight: 400;
+  }
+
+  .format-small {
+    margin-top: 32px;
+    margin-bottom: 14px;
+  }
+
+  .format-small h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 18px;
+  }
+
+  .format-small-card {
+    max-width: 420px;
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 18px;
+    box-shadow: 0 20px 60px rgba(11, 31, 58, 0.08);
+    border-radius: 8px;
+  }
+
+  .format-small-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+
+  .image-stack {
+    display: grid;
+    gap: 28px;
+  }
+
+  .image-card {
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    box-shadow: 0 20px 60px rgba(11, 31, 58, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .image-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--light-border);
+  }
+
+  .image-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pdf-embed {
+    margin-top: 40px;
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(11, 31, 58, 0.08);
+    border-radius: 14px;
+  }
+
+  .pdf-embed h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+
+  .pdf-embed embed {
+    width: 100%;
+    height: 700px;
+    border: 1px solid var(--light-border);
+    border-radius: 10px;
+  }
+
+  .disclaimer-section {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 14px 24px;
+    background: var(--off-white);
+    border-bottom: 1px solid var(--light-border);
+    font-size: 13px;
+    color: var(--gray);
+    text-align: center;
+  }
+
+  .contact-note {
+    margin-top: 48px;
+    background: var(--white);
+    border: 1px solid var(--light-border);
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(11,31,58,0.08);
+  }
+
+  .contact-note h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+
+  .contact-note p {
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--light-border);
+    color: var(--gray);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  @media (max-width: 680px) {
+    nav {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .page-shell {
+      padding: 40px 20px 60px;
+    }
+
+    .image-card h2 {
+      font-size: 20px;
+    }
+
+    .pdf-embed embed {
+      height: 520px;
+    }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Santiago García Baeza</a>
+  <a href="index.html" class="btn-secondary">Back to Portfolio</a>
+</nav>
+
+<section class="disclaimer-section">
+  <p>The analysis and values presented on this site are for educational and demonstration purposes only. They do not constitute financial advice or a recommendation to buy or sell securities. Any investment decision based on this information is the sole responsibility of the user.</p>
+</section>
+
+<main class="page-shell">
+  <section>
+    <div class="section-label">Valuation Model</div>
+    <h1 class="section-heading">Ferrovial SE – Football Valuation Model</h1>
+    <p class="section-sub section-sub-strong">As you will see, this section builds on the previous model in which we conducted a DCF valuation for Ferrovial. Here, we expand the analysis by exploring additional valuation methodologies to provide a more comprehensive view of the valuation range that an analyst would typically consider before negotiating a price.</p>
+  </section>
+
+  <section class="format-small">
+    <h2>Modeling Color Formatting</h2>
+    <div class="format-small-card">
+      <img src="format.png" alt="Modeling color formatting">
+    </div>
+  </section>
+
+  <section class="image-stack">
+    <article class="image-card">
+      <h2>DCF</h2>
+      <img src="DCF.png" alt="DCF valuation model screenshot">
+    </article>
+
+    <article class="image-card">
+      <h2>Enterprise Value Analysis</h2>
+      <img src="Enterprise value analysis.png" alt="Enterprise value analysis screenshot">
+    </article>
+
+    <article class="image-card">
+      <h2>Trading Comparables</h2>
+      <img src="Trading comparables.png" alt="Trading comparables screenshot">
+    </article>
+
+    <article class="image-card">
+      <h2>Football Field</h2>
+      <p class="section-sub section-sub-strong" style="margin: 0; padding: 22px 24px;">In this final section, we can see the chart that compares the different values generated by each valuation method. Thanks to the ability to connect the real-time stock price through Refinitiv in Excel, we can calculate the implied current market Enterprise Value, allowing us to see where Ferrovial is priced relative to other valuation methodologies.<br><br>Since the formula is connected to the daily updated share price, you will see how the vertical line moves dynamically on the chart as the stock price changes.</p>
+      <img src="Football Field.png" alt="Football field valuation screenshot">
+    </article>
+  </section>
+
+  <section style="margin-top: 40px;">
+    <p class="section-sub section-sub-strong" style="margin-bottom: 20px; font-size: 20px; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--navy);">Key Takeaways</p>
+    <p class="section-sub section-sub-strong" style="margin-bottom: 16px;">Based on the current market price, Ferrovial appears to be trading at a premium relative to both its intrinsic value (DCF) and its peer-based valuations (Trading Comparables). The market is pricing Ferrovial significantly higher than what fundamental analysis and relative valuation methods would suggest.</p>
+    <p class="section-sub section-sub-strong" style="margin-bottom: 16px;">This can be interpreted as a direct consequence of the strong share price momentum recorded over the past year, driven by a favorable environment for the infrastructure sector and particularly solid execution by Ferrovial. Exposure to high growth North American assets, increased distributable cash flow, and the defensive nature of the business have led the market to apply a valuation multiple above historical levels.</p>
+    <p class="section-sub section-sub-strong" style="margin-bottom: 0;">In this context, the current share price reflects a scenario in which a significant portion of future growth and risk reduction has already been priced in, thereby limiting further upside potential from a strictly fundamental perspective.</p>
+  </section>
+
+  <section class="pdf-embed">
+    <h2>Complete Model</h2>
+    <embed src="Modelo final ferrovial LV.pdf" width="100%" height="600" type="application/pdf">
+  </section>
+
+  <section class="contact-note">
+    <h2><i class="fas fa-file-excel" style="color: #217346; margin-right: 8px; font-size: 20px;"></i> Get the Full Excel Model</h2>
+    <p>If you would like me to send you the complete original Excel file, feel free to email me. You can find my contact details in the Contact section.</p>
+  </section>
+
+  <footer>
+    © 2025 Santiago García Baeza — Football Valuation Model
+  </footer>
+</main>
+</body>
+</html>

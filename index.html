@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santiago García Baeza — Financial Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --gold: #C9A84C;
+    --gold-light: #E2C06A;
+    --white: #FFFFFF;
+    --off-white: #F7F8FA;
+    --gray: #8A94A0;
+    --light-border: rgba(11,31,58,0.1);
+    --dark-border: rgba(255,255,255,0.1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 80px;
+    background: rgba(11,31,58,0.97);
+    backdrop-filter: blur(12px);
+    transition: padding 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  #home {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 80px 160px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #home::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6.5vw, 92px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-name-italic {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6.5vw, 92px);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    max-width: 500px;
+    line-height: 1.8;
+    margin-bottom: 52px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 36px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--white); border-color: var(--white); }
+
+  /* Photo placeholder */
+  .hero-photo {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 280px;
+    height: 360px;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: rgba(255,255,255,0.02);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero-photo-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-style: italic;
+    color: rgba(201,168,76,0.18);
+  }
+
+  .hero-photo-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.18);
+  }
+
+  /* Stats bar */
+  .hero-stats {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    display: flex;
+    border-top: 1px solid var(--dark-border);
+  }
+
+  .hero-stat {
+    flex: 1;
+    padding: 26px 40px;
+    border-right: 1px solid var(--dark-border);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .hero-stat:last-child { border-right: none; }
+
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.4;
+  }
+
+  /* SECTION SHARED */
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 500px;
+    line-height: 1.75;
+  }
+
+  /* PROJECTS */
+  #proyectos {
+    width: 100%;
+    background: var(--off-white);
+    padding: 120px 80px;
+  }
+
+  .projects-header { margin-bottom: 60px; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--light-border);
+  }
+
+  .project-divider {
+    grid-column: 1 / -1;
+    padding: 24px 38px;
+    background: rgba(201,168,76,0.05);
+    border-bottom: 1px solid var(--light-border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .project-divider::before {
+    content: '';
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .project-divider h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin: 0;
+    color: var(--navy);
+  }
+
+  .project-card {
+    background: var(--white);
+    padding: 44px 38px;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+
+  .project-card:hover {
+    box-shadow: 0 12px 40px rgba(11,31,58,0.1);
+    transform: translateY(-2px);
+    z-index: 2;
+    position: relative;
+  }
+
+  .project-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .project-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(201,168,76,0.35);
+  }
+
+  .project-category {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.18);
+    padding: 5px 11px;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--gray);
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .tag {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--off-white);
+    border: 1px solid var(--light-border);
+    padding: 5px 11px;
+  }
+
+  .project-bottom {
+    padding-top: 22px;
+    border-top: 1px solid var(--light-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .project-tool {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .project-tool::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .project-cta {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s, color 0.2s;
+  }
+
+  .project-cta:hover { color: var(--gold); gap: 10px; }
+
+  .project-card-empty {
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+  }
+
+  .project-card-empty span {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(11,31,58,0.18);
+  }
+
+  /* CONTACT */
+  #contacto {
+    width: 100%;
+    background: var(--navy);
+    padding: 120px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contacto::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+    position: relative;
+  }
+
+  #contacto .section-label { color: var(--gold); }
+  #contacto .section-heading { color: var(--white); }
+  #contacto .section-sub { color: rgba(255,255,255,0.42); max-width: 400px; }
+
+  .contact-links {
+    margin-top: 48px;
+    border: 1px solid var(--dark-border);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 30px;
+    border-bottom: 1px solid var(--dark-border);
+    text-decoration: none;
+    transition: background 0.2s;
+    gap: 16px;
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+  .contact-item:hover { background: rgba(255,255,255,0.04); }
+
+  .contact-item-left { flex: 1; min-width: 0; }
+
+  .contact-item-type {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .contact-item-value {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .contact-item-arrow {
+    color: rgba(255,255,255,0.2);
+    flex-shrink: 0;
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .contact-item:hover .contact-item-arrow { color: var(--gold); transform: translate(3px,-3px); }
+
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .availability-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 12px 22px;
+    width: fit-content;
+  }
+
+  .availability-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ADE80;
+    animation: blink 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .availability-text {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .contact-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-style: italic;
+    color: rgba(255,255,255,0.14);
+    line-height: 1.55;
+    border-left: 2px solid rgba(201,168,76,0.2);
+    padding-left: 24px;
+  }
+
+  .contact-bg-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(80px, 12vw, 160px);
+    font-weight: 700;
+    font-style: italic;
+    color: rgba(255,255,255,0.025);
+    line-height: 1;
+    user-select: none;
+    position: absolute;
+    bottom: -30px;
+    right: -10px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #060F1D;
+    padding: 26px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  footer span {
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.2);
+  }
+
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .hero-photo { display: none; }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 18px 24px; }
+    .nav-links { gap: 20px; }
+    #home { padding: 120px 24px 140px; }
+    .hero-stats .hero-stat:nth-child(3),
+    .hero-stats .hero-stat:nth-child(4) { display: none; }
+    #proyectos { padding: 80px 24px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    #contacto { padding: 80px 24px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 52px; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Santiago <span>García Baeza</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#proyectos">Projects</a></li>
+    <li><a href="#contacto">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-eyebrow">CFA Level I &nbsp;·&nbsp; Financial Analyst</div>
+  <div class="hero-name">Santiago García</div>
+  <div class="hero-name-italic">Baeza</div>
+  <p class="hero-desc">
+    Financial analyst passionate about understanding how companies grow, invest, and allocate capital. Continuously building expertise in financial modeling and corporate finance through hands-on experience and focused training.
+  </p>
+  <div class="hero-actions">
+    <a href="#proyectos" class="btn-primary">View projects</a>
+    <a href="#contacto" class="btn-secondary">Contact &nbsp;→</a>
+  </div>
+
+  <div class="hero-photo">
+    <div class="hero-photo-initials">SGB</div>
+    <div class="hero-photo-label">Professional photo</div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="stat-value">CFA</div>
+      <div class="stat-label">Level I<br>Passed</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-value">5+</div>
+      <div class="stat-label">5+<br>Financial Models</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-value"><i class="fas fa-chart-line" style="color:#C9A84C"></i></div>
+      <div class="stat-label">Financial Analysis • Modeling</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-value"><i class="fas fa-briefcase" style="color:#0B1F3A"></i></div>
+      <div class="stat-label">Corporate & Project Finance • Structured Finance • FP&A</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="proyectos">
+  <div class="projects-header reveal">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-heading">Financial Models</h2>
+    <p class="section-sub">A selection of the models I have developed, covering the main valuation and financial analysis methodologies.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <span class="project-number">01</span>
+        <span class="project-category">Valuation</span>
+      </div>
+      <h3 class="project-title">DCF</h3>
+      <p class="project-desc">DCF model with 5-year projections, WACC calculation, terminal value, and sensitivity analysis to determine intrinsic value.</p>
+      <div class="project-tags">
+        <span class="tag">DCF</span>
+        <span class="tag">WACC</span>
+        <span class="tag">Terminal Value</span>
+        <span class="tag">Sensitivity</span>
+      </div>
+      <div class="project-bottom">
+        <span class="project-tool">Excel</span>
+        <a href="dcf.html" class="project-cta">View model →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <span class="project-number">02</span>
+        <span class="project-category">Valuation</span>
+      </div>
+      <h3 class="project-title">Football field valuation</h3>
+      <p class="project-desc">Comparative multiples and valuation ranges to position a company's price within a football field valuation.</p>
+      <div class="project-tags">
+        <span class="tag">Multiples</span>
+        <span class="tag">Benchmark</span>
+        <span class="tag">Ranges</span>
+        <span class="tag">Value</span>
+      </div>
+      <div class="project-bottom">
+        <span class="project-tool">Excel</span>
+        <a href="football.html" class="project-cta">View model →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <span class="project-number">03</span>
+        <span class="project-category">FP&A</span>
+      </div>
+      <h3 class="project-title">3-Statement Model</h3>
+      <p class="project-desc">Integrated income statement, balance sheet, and cash flow model with operational drivers and reconciliation between financial statements.</p>
+      <div class="project-tags">
+        <span class="tag">3-Statement</span>
+        <span class="tag">Forecast</span>
+        <span class="tag">Reconciliation</span>
+        <span class="tag">Cash Flow</span>
+      </div>
+      <div class="project-bottom">
+        <span class="project-tool">Excel</span>
+        <a href="#" class="project-cta">View model →</a>
+      </div>
+    </div>
+
+    <div class="project-divider reveal">
+      <h3>Models in progress</h3>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <span class="project-number">04</span>
+        <span class="project-category">Financial Analysis</span>
+      </div>
+      <h3 class="project-title">Ratio Analysis</h3>
+      <p class="project-desc">Comprehensive ratio analysis including liquidity, profitability, efficiency, and solvency ratios for financial statement evaluation. In Progress.</p>
+      <div class="project-tags">
+        <span class="tag">Ratios</span>
+        <span class="tag">Liquidity</span>
+        <span class="tag">Profitability</span>
+        <span class="tag">Efficiency</span>
+      </div>
+      <div class="project-bottom">
+        <span class="project-tool">Excel</span>
+        <a href="#" class="project-cta">In Progress</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <span class="project-number">05</span>
+        <span class="project-category">Debt Advisory</span>
+      </div>
+      <h3 class="project-title">Debt Capacity Model</h3>
+      <p class="project-desc">Debt capacity analysis to determine sustainable leverage through coverage ratios and amortization profile. In Progress.</p>
+      <div class="project-tags">
+        <span class="tag">Debt Capacity</span>
+        <span class="tag">Coverage</span>
+        <span class="tag">Amortization</span>
+        <span class="tag">Covenants</span>
+      </div>
+      <div class="project-bottom">
+        <span class="project-tool">Excel</span>
+        <a href="#" class="project-cta">In Progress</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <span class="project-number">06</span>
+        <span class="project-category">Project Finance</span>
+      </div>
+      <h3 class="project-title">Project Finance Model</h3>
+      <p class="project-desc">Project finance model with cash flow structuring, debt ratios, and financial viability evaluation of projects. In Progress.</p>
+      <div class="project-tags">
+        <span class="tag">Project Finance</span>
+        <span class="tag">DSCR</span>
+        <span class="tag">LLCR</span>
+        <span class="tag">Cash Flow</span>
+      </div>
+      <div class="project-bottom">
+        <span class="project-tool">Excel</span>
+        <a href="#" class="project-cta">In Progress</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <span class="project-number">07</span>
+        <span class="project-category">Private Equity</span>
+      </div>
+      <h3 class="project-title">LBO Model</h3>
+      <p class="project-desc">LBO model with debt structure, returns waterfall, and IRR analysis to evaluate a leveraged acquisition. In Progress.</p>
+      <div class="project-tags">
+        <span class="tag">LBO</span>
+        <span class="tag">IRR</span>
+        <span class="tag">Debt</span>
+        <span class="tag">Returns</span>
+      </div>
+      <div class="project-bottom">
+        <span class="project-tool">Excel</span>
+        <a href="#" class="project-cta">In Progress</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-card-top">
+        <span class="project-number">08</span>
+        <span class="project-category">M&A</span>
+      </div>
+      <h3 class="project-title">Merger Model (Accretion/Dilution)</h3>
+      <p class="project-desc">Merger model with accretion/dilution analysis, synergy calculation, and EPS effects for corporate transactions. In Progress.</p>
+      <div class="project-tags">
+        <span class="tag">M&A</span>
+        <span class="tag">Accretion</span>
+        <span class="tag">Dilution</span>
+        <span class="tag">EPS</span>
+      </div>
+      <div class="project-bottom">
+        <span class="project-tool">Excel</span>
+        <a href="#" class="project-cta">In Progress</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label">Let's Talk</div>
+      <h2 class="section-heading">Contact</h2>
+      <p class="section-sub">I'm always interested in discussing opportunities in finance and investment analysis. Feel free to reach out for professional inquiries or collaborations.</p>
+      <div class="contact-links">
+        <a href="mailto:santiago.gar.baeza@gmail.com" class="contact-item">
+          <div class="contact-item-left">
+            <span class="contact-item-type">Email</span>
+            <span class="contact-item-value">santiago.gar.baeza@gmail.com</span>
+          </div>
+          <svg class="contact-item-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 15L15 3M15 3H7M15 3v8" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/santiago-garc%C3%ADa-baeza/" target="_blank" class="contact-item">
+          <div class="contact-item-left">
+            <span class="contact-item-type">LinkedIn</span>
+            <span class="contact-item-value">Santiago García Baeza</span>
+          </div>
+          <svg class="contact-item-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 15L15 3M15 3H7M15 3v8" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-right reveal">
+      <div class="contact-quote">
+        "Precision in numbers,<br>clarity in decisions."
+      </div>
+    </div>
+
+    <div class="contact-bg-text">Finance</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Santiago García Baeza</span>
+  <span class="footer-logo">SGB</span>
+  <span>CFA Level I · Madrid, Spain</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 90);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.padding = window.scrollY > 60 ? '16px 80px' : '24px 80px';
+  });
+</script>
+
+</body>
+</html>
